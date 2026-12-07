@@ -10,9 +10,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 public record MatchBiomeLootCondition(Optional<BiomeTagPredicate> category, Optional<BiomePredicate> biome) implements LootItemCondition {
 
@@ -29,6 +31,10 @@ public record MatchBiomeLootCondition(Optional<BiomeTagPredicate> category, Opti
         return GoFishLoot.MATCH_BIOME;
     }
 
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
 
 
     @Override
@@ -86,5 +92,10 @@ public record MatchBiomeLootCondition(Optional<BiomeTagPredicate> category, Opti
 
     public static LootItemCondition.Builder builder(BiomeTagPredicate.Builder categoryBuilder, BiomePredicate.Builder biomeBuilder) {
         return () -> new MatchBiomeLootCondition(Optional.of(categoryBuilder.build()), Optional.of(biomeBuilder.build()));
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+
     }
 }

@@ -20,7 +20,7 @@ public class FishingHookPredicateMixin {
      * We assume this check only matters when the player is fishing in survival, and always pass the check when the player is creative.
      * In other words, we fall back to old treasure fishing behavior when the player is in creative mode.
      */
-    @Inject(
+    /*@Inject(
             method = "matches",
             at = @At("HEAD"),
             cancellable = true)
@@ -32,5 +32,5 @@ public class FishingHookPredicateMixin {
                 cir.setReturnValue(true);
             }
         }
-    }
+    }*/
 }

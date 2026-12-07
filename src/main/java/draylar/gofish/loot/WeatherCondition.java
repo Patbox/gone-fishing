@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import draylar.gofish.registry.GoFishLoot;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -34,11 +35,16 @@ public record WeatherCondition(Optional<Boolean> raining, Optional<Boolean> thun
         return GoFishLoot.WEATHER;
     }
 
-
     @Override
+    public @org.jspecify.annotations.Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+
+    /*@Override
     public Set<ContextKey<?>> getReferencedContextParams() {
         return ImmutableSet.of(LootContextParams.THIS_ENTITY, LootContextParams.ORIGIN);
-    }
+    }*/
 
     @Override
     public boolean test(LootContext lootContext) {
@@ -77,5 +83,10 @@ public record WeatherCondition(Optional<Boolean> raining, Optional<Boolean> thun
 
     public static LootItemCondition.Builder builder(boolean raining, boolean thundering, boolean snowing) {
         return () -> new WeatherCondition(Optional.of(raining), Optional.of(thundering), Optional.of(snowing));
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+
     }
 }

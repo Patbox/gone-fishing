@@ -22,7 +22,7 @@ import java.util.List;
 public class FishCommand {
 
     public static void register() {
-        LiteralCommandNode<CommandSourceStack> root = Commands
+        /*LiteralCommandNode<CommandSourceStack> root = Commands
                 .literal("fish")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(context -> {
@@ -38,7 +38,7 @@ public class FishCommand {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, access, dedicated) -> {
             dispatcher.getRoot().addChild(root);
-        });
+        });*/
     }
 
     private static void fish(CommandContext<CommandSourceStack> context, int times) throws CommandSyntaxException {
